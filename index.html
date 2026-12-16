@@ -3,121 +3,160 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#111318">
-  <title>RemontPro — Личный кабинет клиента</title>
+  <meta name="theme-color" content="#0b0d12">
+  <title>RemontPro — Премиальный личный кабинет</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <header class="header">
-    <div class="brand">REMONT<span>PRO</span></div>
-    <div class="header-right">
-      <span class="account" id="account">Гость</span>
-      <button id="logout-btn" class="logout-btn" hidden title="Выйти">Выйти</button>
-    </div>
-  </header>
-
-  <main>
-    <!-- Auth Section -->
-    <section id="auth" class="panel">
-      <h2>Вход в кабинет RemontPro</h2>
-      <p>Откройте Mini App через Telegram-бота для автоматического входа или введите 6-значный код из бота.</p>
-      <button id="login" class="primary">Проверить авторизацию Telegram</button>
-      <div class="code-login">
-        <p class="muted">Или войдите по коду из бота (/code):</p>
-        <div class="code-row">
-          <input type="text" id="login-code" placeholder="123456" maxlength="6" inputmode="numeric">
-          <button id="login-code-btn" class="secondary">Войти по коду</button>
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="brand">REMONT<span>PRO</span></div>
+      <div class="header-right">
+        <div class="account-badge">
+          <span class="account-dot"></span>
+          <span class="account" id="account">Гость</span>
         </div>
+        <button id="logout-btn" class="logout-btn" hidden title="Выйти">Выйти</button>
       </div>
-    </section>
+    </header>
 
-    <!-- Dashboard Section -->
-    <section id="dashboard" hidden>
-      <!-- Navigation Tabs -->
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-tab="projects">Проекты</button>
-        <button class="tab-btn" data-tab="notifications">Уведомления <span id="notif-badge" class="badge" hidden>0</span></button>
-        <button class="tab-btn" data-tab="profile">Профиль</button>
-      </nav>
-
-      <!-- Tab: Projects List -->
-      <div id="tab-projects" class="tab-content">
-        <div class="section-heading">
-          <h2>Мои проекты</h2>
-          <button id="new-app-toggle" class="secondary-sm">+ Новая заявка</button>
+    <main class="main-content">
+      <!-- Auth Section -->
+      <section id="auth" class="panel auth-panel">
+        <div class="auth-hero">
+          <div class="auth-icon">👑</div>
+          <h2>Личный кабинет RemontPro</h2>
+          <p>Контроль вашего ремонта в реальном времени: этапы, фотоотчёты, сметы и документы.</p>
         </div>
-        <div id="new-app-form" class="panel new-app-panel" hidden>
-          <h3>Оставить заявку на ремонт</h3>
-          <form id="application-form">
-            <div class="form-group">
-              <label>Ваше имя</label>
-              <input type="text" id="app-name" required placeholder="Иван">
-            </div>
-            <div class="form-group">
-              <label>Телефон</label>
-              <input type="tel" id="app-phone" required placeholder="+7 (999) 123-45-67">
-            </div>
-            <div class="form-group">
-              <label>Вид ремонта / Услуга</label>
-              <input type="text" id="app-service" required placeholder="Дизайнерский ремонт квартиры">
-            </div>
-            <div class="form-group">
-              <label>Комментарий / пожелания</label>
-              <textarea id="app-message" rows="3" placeholder="Площадь, адрес, сроки..."></textarea>
-            </div>
-            <button type="submit" class="primary">Отправить заявку</button>
-          </form>
+        
+        <button id="login" class="primary login-tg-btn">
+          <span>Войти через Telegram</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+
+        <div class="code-login-card">
+          <div class="code-login-header">
+            <span class="code-login-title">Вход по коду из бота</span>
+            <span class="code-login-hint">Отправьте /code в Telegram-боте</span>
+          </div>
+          <div class="code-row">
+            <input type="text" id="login-code" placeholder="• • • • • •" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*">
+            <button id="login-code-btn" class="secondary code-submit-btn">Войти</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" hidden>
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+          <button class="tab-btn active" data-tab="projects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Проекты</span>
+          </button>
+          <button class="tab-btn" data-tab="notifications">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Уведомления</span>
+            <span id="notif-badge" class="badge" hidden>0</span>
+          </button>
+          <button class="tab-btn" data-tab="profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Профиль</span>
+          </button>
+        </nav>
+
+        <!-- Tab: Projects List -->
+        <div id="tab-projects" class="tab-content">
+          <div class="section-heading">
+            <h2>Мои проекты</h2>
+            <button id="new-app-toggle" class="secondary-sm">+ Новая заявка</button>
+          </div>
+          
+          <div id="new-app-form" class="panel new-app-panel" hidden>
+            <h3>Оставить заявку на ремонт</h3>
+            <p class="muted" style="margin-bottom: 14px;">Заполните форму, и наш эксперт свяжется с вами для обсуждения деталей.</p>
+            <form id="application-form">
+              <div class="form-group">
+                <label>Ваше имя</label>
+                <input type="text" id="app-name" required placeholder="Иван">
+              </div>
+              <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="app-phone" required placeholder="+7 (999) 123-45-67">
+              </div>
+              <div class="form-group">
+                <label>Вид ремонта / Услуга</label>
+                <input type="text" id="app-service" required placeholder="Дизайнерский ремонт квартиры">
+              </div>
+              <div class="form-group">
+                <label>Комментарий / пожелания</label>
+                <textarea id="app-message" rows="3" placeholder="Площадь, адрес, сроки..."></textarea>
+              </div>
+              <button type="submit" class="primary">Отправить заявку</button>
+            </form>
+          </div>
+
+          <div id="projects" class="projects"></div>
         </div>
 
-        <div id="projects" class="projects"></div>
-      </div>
-
-      <!-- Tab: Notifications -->
-      <div id="tab-notifications" class="tab-content" hidden>
-        <h2>Уведомления</h2>
-        <div id="notifications-list" class="list-container">
-          <p class="muted">Нет новых уведомлений.</p>
+        <!-- Tab: Notifications -->
+        <div id="tab-notifications" class="tab-content" hidden>
+          <div class="section-heading">
+            <h2>Уведомления</h2>
+          </div>
+          <div id="notifications-list" class="list-container">
+            <p class="muted">Нет новых уведомлений.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- Tab: Profile -->
-      <div id="tab-profile" class="tab-content" hidden>
-        <h2>Личный кабинет</h2>
-        <div class="panel">
-          <form id="profile-form">
-            <div class="form-group">
-              <label>Имя</label>
-              <input type="text" id="profile-first-name" required>
-            </div>
-            <div class="form-group">
-              <label>Фамилия</label>
-              <input type="text" id="profile-last-name">
-            </div>
-            <div class="form-group">
-              <label>Телефон</label>
-              <input type="tel" id="profile-phone" placeholder="+7...">
-            </div>
-            <div class="form-group">
-              <label>Telegram ID</label>
-              <input type="text" id="profile-telegram-id" readonly disabled>
-            </div>
-            <button type="submit" class="primary">Сохранить изменения</button>
-          </form>
+        <!-- Tab: Profile -->
+        <div id="tab-profile" class="tab-content" hidden>
+          <div class="section-heading">
+            <h2>Личный кабинет</h2>
+          </div>
+          <div class="panel">
+            <form id="profile-form">
+              <div class="form-group">
+                <label>Имя</label>
+                <input type="text" id="profile-first-name" required>
+              </div>
+              <div class="form-group">
+                <label>Фамилия</label>
+                <input type="text" id="profile-last-name">
+              </div>
+              <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" id="profile-phone" placeholder="+7...">
+              </div>
+              <div class="form-group">
+                <label>Telegram ID</label>
+                <input type="text" id="profile-telegram-id" readonly disabled>
+              </div>
+              <button type="submit" class="primary">Сохранить изменения</button>
+            </form>
+          </div>
         </div>
-      </div>
 
-      <!-- Active Project View (Overlay / Sub-view) -->
-      <div id="project-detail" class="project-detail" hidden>
-        <button id="back-to-projects" class="back-btn">← К списку проектов</button>
-        <div id="project-detail-content"></div>
-      </div>
-    </section>
+        <!-- Active Project View (Overlay / Sub-view) -->
+        <div id="project-detail" class="project-detail" hidden>
+          <button id="back-to-projects" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>К списку проектов</span>
+          </button>
+          <div id="project-detail-content"></div>
+        </div>
+      </section>
 
-    <div id="message" class="message" role="status"></div>
-  </main>
+      <div id="message" class="message" role="status"></div>
+    </main>
 
-  <footer>REMONT<span>PRO</span> · Личный кабинет клиента</footer>
+    <footer class="footer">
+      <div class="footer-brand">REMONT<span>PRO</span></div>
+      <div class="footer-copy">Премиальный ремонт и отделка · Личный кабинет</div>
+    </footer>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
